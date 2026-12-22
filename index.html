@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Batu Kawan Grand Kart</title>
+<meta name="claude:search" content="A 3D go-kart racing game on the real street layout around Aspen Vision City in Batu Kawan, Penang. Race five rivals from the Aspen sales gallery down Vervea High Street, past Vertu, Viluxe, Vivo, Versa, the 52 m water jet, Klippa and IKEA, or roam freely to find landmarks. Tilt steering on phones. Golden-hour open-world city look with minimap, nitro, drifting, cash and a car radio. Kart racer, driving game, arcade racer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--y:#ffd23a;--r:#e4431f;--ink:#141216;--pa:#f6efe2}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#2a1c18;color:var(--pa);font:600 18px/1.35 "Barlow Condensed","Arial Narrow",sans-serif;-webkit-user-select:none;user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;outline:0;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,#big,#pos,#lap,#cash,#spd,#eT{font-family:Anton,Impact,sans-serif;font-weight:400;margin:0}
+#load{position:fixed;inset:0;z-index:9;background:var(--r);display:grid;place-content:center;gap:18px;padding:24px;color:#fff}
+#load h1{font-size:clamp(44px,9vw,104px);line-height:.95;transform:skewX(-7deg)}#load i{display:block;height:10px;background:#8d2410}#load i b{display:block;height:100%;width:4%;background:var(--y);transition:width .3s}#load p{margin:0}
+#menu{position:fixed;inset:0;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;padding:max(20px,env(safe-area-inset-top)) max(5vw,20px) max(20px,env(safe-area-inset-bottom));background:linear-gradient(90deg,rgba(24,12,10,.86),rgba(24,12,10,.5) 38%,transparent 62%)}
+#menu>*{width:min(410px,100%)}
+#menu h1{font-size:clamp(46px,5.6vw,72px);line-height:.94;color:var(--y);transform:skewX(-7deg);transform-origin:0 100%;text-shadow:4px 4px 0 var(--ink);width:auto}
+#menu .sub{margin:10px 0 12px;font-size:19px;max-width:380px}
+fieldset{border:0;padding:0;margin:0 0 8px}legend{padding:0;font-size:16px;margin-bottom:5px;opacity:.85}
+.seg{display:flex;gap:4px}.seg button{flex:1;background:rgba(20,18,22,.78);font-size:19px}.seg button:hover{background:#3b2b28}.seg [aria-pressed=true]{background:var(--pa);color:var(--ink)}
+#cols button{height:44px;border:3px solid transparent}#cols [aria-pressed=true]{border-color:#fff}
+[data-mode=free] .ro{opacity:.35;pointer-events:none}
+.go{background:var(--r);color:#fff;font:400 30px/1 Anton,Impact,sans-serif;min-height:62px;padding:0 28px;transform:skewX(-7deg);margin-top:6px}.go:hover{background:#ff5a33}
+.keys{font-size:16px;margin:12px 0 0;display:grid;grid-template-columns:auto 1fr;gap:1px 12px;font-weight:500}.keys b{color:var(--y);font-weight:700}
+.src{font-size:14px;font-weight:500;opacity:.8;margin:12px 0 0}.src a{color:inherit}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 3px rgba(0,0,0,.65)}#hud>*{position:absolute}
+#ml{left:max(22px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:clamp(170px,21vw,268px)}#map{width:100%;height:clamp(110px,13.6vw,174px);display:block;border:2px solid rgba(12,12,12,.75);opacity:.93}
+.bar{height:8px;background:rgba(10,20,30,.7);margin-top:3px;display:flex}.bar b{display:block;background:#3fb4ff;height:100%}#db{background:#ffb52e}#db.hot{background:#ff5fb4}
+#tr{right:max(24px,env(safe-area-inset-right));top:max(58px,env(safe-area-inset-top));text-align:right}#cash{font-size:36px;line-height:1.1;color:#a6dc8e;-webkit-text-stroke:1.4px #10200c;paint-order:stroke fill}#goal{font-size:20px}
+#br{right:max(24px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto auto;gap:0 20px;text-align:right;align-items:baseline}#br span{font-size:17px}#br small{font-size:.5em;opacity:.8}
+#pos{font-size:76px;line-height:1.05;transform:skewX(-7deg)}#lap{font-size:44px}#tim{font-size:26px;font-variant-numeric:tabular-nums}#spd{font-size:44px}
+.free #pos,.free #lap,.free #tim,.free .rr{display:none}
+#area{right:24px;bottom:300px;font:italic 700 30px/1 "Barlow Condensed",sans-serif;opacity:0;text-align:right}.free #area{bottom:92px}#area.on{animation:ar 4.5s}@keyframes ar{10%,75%{opacity:1}100%{opacity:0}}
+#rad{top:max(20px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);text-align:center;opacity:0;font-size:18px;white-space:nowrap}#rad b{display:block;font-size:26px;color:var(--y)}#rad.on{animation:ar 4s}
+#msg{left:max(22px,env(safe-area-inset-left));top:max(22px,env(safe-area-inset-top));background:rgba(12,11,14,.82);padding:9px 16px;font-size:20px;opacity:0;transition:opacity .2s;text-shadow:none}#msg.on{opacity:1}
+#big{left:0;right:0;top:25%;text-align:center;font-size:clamp(70px,15vw,170px);line-height:1;color:var(--y);opacity:0;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}#big.on{animation:bg 1s}#big.go{color:#a6dc8e;background:none;margin:0;transform:none}@keyframes bg{0%{opacity:0;transform:scale(1.5)}18%,65%{opacity:1;transform:none}100%{opacity:0}}
+#wrong{left:0;right:0;top:46%;text-align:center;font:400 44px Anton,sans-serif;color:#ff5136}
+#hb{right:max(14px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));display:flex;pointer-events:auto}#hb button{padding:0 10px;text-shadow:inherit;font-size:17px}
+.to{display:none}#tn{margin:5px 0 0;font-size:16px;line-height:1.25}#tn:empty{display:none}.tilt #tc [data-k=l],.tilt #tc [data-k=r]{display:none}#tc{display:none}@media(pointer:coarse){.to{display:block}#tc{display:block;inset:0}#tc button{position:absolute;pointer-events:auto;width:76px;height:76px;border-radius:50%;background:rgba(15,14,18,.5);border:2px solid rgba(255,255,255,.6);font-size:18px;touch-action:none}#tc .on{background:var(--r)}#ml{bottom:auto;top:66px;width:138px}#map{height:92px}.keys{display:none}}
+.pan{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;background:rgba(16,10,10,.5);padding:20px}
+.pan h2,#eT{font-size:clamp(56px,11vw,128px);line-height:1;color:var(--y);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}#eT.bad{color:#d8321c}
+#end .st{width:100vw;background:linear-gradient(90deg,transparent,rgba(8,7,9,.88) 25%,rgba(8,7,9,.88) 75%,transparent);padding:22px 20px 18px}#eS{font-size:26px;margin:6px 0 0}
+#eL{list-style:none;margin:18px 0;padding:0;width:min(360px,88vw)}#eL li{display:flex;justify-content:space-between;font-size:22px;padding:4px 0}
+.rw{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.rw button{background:var(--pa);color:var(--ink);padding:0 22px;font-size:20px}.rw button:first-child{background:var(--r);color:#fff}
+@media(max-width:760px){#menu{justify-content:flex-end;background:linear-gradient(0deg,rgba(24,12,10,.94) 45%,rgba(24,12,10,.35) 75%,transparent)}.keys{font-size:15px}#pos{font-size:54px}#cash{font-size:28px}#area{font-size:24px;bottom:160px}}
+@media(max-height:740px){.keys{display:none}#menu .sub{margin:8px 0 10px}#menu h1{font-size:50px}}
+@media(prefers-reduced-motion:reduce){#big.on{animation-name:ar}}
+@media(pointer:coarse){#br{bottom:auto;top:132px;gap:0 10px}#br span{font-size:15px}#pos{font-size:46px}#lap,#spd{font-size:28px}#tim{font-size:20px}#msg{top:186px;font-size:17px;padding:6px 12px}#area,.free #area{bottom:236px}#rad{top:auto;bottom:270px}}
+@media(max-height:480px){body #menu{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;align-content:start;overflow-y:auto;width:100%;max-width:none;padding-top:12px;padding-bottom:12px}#menu>*{min-width:0}#menu h1,#menu .go,#menu .src{grid-column:1/-1}#menu h1{font-size:34px;margin:0}#menu h1 br,#menu .sub{display:none}#menu .seg button{min-height:40px;padding-top:4px;padding-bottom:4px}}
+@media(pointer:coarse) and (max-height:480px){#br{top:10px;bottom:auto;right:auto;left:190px;display:flex;align-items:baseline;gap:8px}#br #pos,#br #lap,#br #spd,#br #tim{font-size:22px}#msg{top:64px}#area,.free #area{bottom:24px}#rad{top:auto;bottom:70px}#tc button{width:68px;height:68px}}
+</style></head><body class="menu">
+<canvas id="cv" tabindex="-1" aria-label="Kart race view"></canvas>
+<div id="load"><h1>Batu Kawan <br>Grand Kart</h1><i><b id="lb"></b></i><p id="lt" role="status">Loading the 3D engine</p></div>
+<main id="menu" hidden><h1>Batu Kawan <br>Grand Kart</h1>
+<p class="sub">Six karts, one closed circuit from the Aspen sales gallery, down Vervea High Street and round Central Park.</p>
+<fieldset><legend>Mode</legend><div class="seg" id="mode"><button type="button">Race</button><button type="button">Free roam</button></div></fieldset>
+<fieldset class="ro"><legend>Laps</legend><div class="seg" id="laps"><button type="button">1</button><button type="button">3</button><button type="button">5</button></div></fieldset>
+<fieldset class="ro"><legend>Rivals</legend><div class="seg" id="diff"><button type="button">Sunday</button><button type="button">Street</button><button type="button">Savage</button></div></fieldset>
+<fieldset class="to"><legend>Steering</legend><div class="seg" id="steer"><button type="button">Tilt phone</button><button type="button">Buttons</button></div><p id="tn" role="status"></p></fieldset>
+<fieldset><legend>Kart</legend><div class="seg" id="cols"></div></fieldset>
+<button type="button" class="go" id="go">Start engine</button>
+<div class="keys"><b>WASD or arrows</b><span>Drive</span><b>Space</b><span>Hold in a bend to drift, release for boost</span><b>Shift</b><span>Nitro</span><b>C, Q, R, M</b><span>Camera, radio, reset, mute</span></div>
+<p class="src"><span id="best" style="display:block"></span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Adverts and rivals are invented. Unofficial fan project, not affiliated with Aspen, IKEA or any other place shown.</p></main>
+<div id="hud" hidden><div id="msg" role="status"></div><div id="rad"></div><div id="hb"><button type="button" id="rbtn">Radio</button><button type="button" id="pbtn">Pause</button></div>
+<div id="tr"><div id="cash">RM 0</div><div id="goal"></div></div><div id="big"></div><div id="wrong" hidden>Wrong way</div><div id="area"></div>
+<div id="ml"><canvas id="map" aria-label="Minimap"></canvas><div class="bar" title="Nitro"><b id="nb"></b></div><div class="bar" title="Drift charge"><b id="db"></b></div></div>
+<div id="br"><span class="rr">Position</span><div id="pos">6</div><span class="rr">Lap</span><div id="lap">1</div><span class="rr">Time</span><div id="tim">0:00.00</div><span>km/h</span><div id="spd">0</div></div>
+<div id="tc"><button type="button" data-k="l" style="left:18px;bottom:40px" aria-label="Steer left">Left</button><button type="button" data-k="r" style="left:108px;bottom:40px" aria-label="Steer right">Right</button><button type="button" data-k="d" style="right:18px;bottom:40px">Drift</button><button type="button" data-k="n" style="right:18px;bottom:128px">Nitro</button><button type="button" data-k="b" style="right:108px;bottom:40px">Brake</button></div></div>
+<section id="pause" class="pan" hidden><h2>Paused</h2><div class="rw" style="margin-top:20px"><button type="button" id="resume">Resume</button><button type="button" id="level" hidden>Re-centre tilt</button><button type="button" id="restart">Restart</button><button type="button" id="quit">Main menu</button></div></section>
+<section id="end" class="pan" hidden><div class="st"><h2 id="eT"></h2><p id="eS"></p></div><ul id="eL"></ul><div class="rw"><button type="button" id="again">Race again</button><button type="button" id="toMenu">Main menu</button></div></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="map.js"></script><script src="world.js"></script><script src="landmarks.js"></script><script src="audio.js"></script><script src="kart.js"></script><script src="game.js"></script>
+</body></html>
